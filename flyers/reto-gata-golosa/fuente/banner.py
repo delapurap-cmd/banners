@@ -5,8 +5,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 T='/home/user/web-v4/tools/social/tipos/'
 DJ='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 lang=sys.argv[1] if len(sys.argv)>1 else 'es'
-TX={'es':('RETO DE LA SEMANA','Pasillo · Fulgencio García','Partitura y tablatura gratis','DESCARGAR Y TOCAR'),
-    'en':('CHALLENGE OF THE WEEK','Colombian pasillo · Fulgencio García','Free sheet music and tab','DOWNLOAD AND PLAY')}[lang]
+TX={'es':('RETO DE LA SEMANA','Pasillo · Fulgencio García · 120 BPM','Partitura y tablatura gratis','DESCÁRGALA Y ÁBRELA EN LA APP'),
+    'en':('CHALLENGE OF THE WEEK','Colombian pasillo · Fulgencio García · 120 BPM','Free sheet music and tab','DOWNLOAD IT AND OPEN IT IN THE APP')}[lang]
 W,H=1080,1490
 GOLD=(207,166,72); GL=(240,210,130); WH=(246,240,226); MU=(214,200,175)
 def f(n,s): return ImageFont.truetype(T+n,s)
@@ -49,9 +49,9 @@ d.rounded_rectangle((x0,62,x1,168),14,fill=GOLD); d.text(((W-tw)/2,76),t,font=fb
 c(205,'La gata golosa',f('Cinzel-900.ttf',92),WH)
 c(318,TX[1],f('BarlowCondensed-500.ttf',42),MU)
 c(1235,TX[2],f('BarlowCondensed-600.ttf',56),WH)
-fb=f('BarlowCondensed-600.ttf',50); tw=d.textlength(TX[3],font=fb)
+fb=f('BarlowCondensed-600.ttf',46); tw=d.textlength(TX[3],font=fb)
 bx0=(W-tw)/2-60; by0=1330
 d.rounded_rectangle((bx0+4,by0+8,W-bx0+4,by0+104),50,fill=(0,0,0))
 d.rounded_rectangle((bx0,by0,W-bx0,by0+96),48,fill=GOLD,outline=GL,width=3)
-d.text(((W-tw)/2,by0+18),TX[3],font=fb,fill=(15,10,4))
+d.text(((W-tw)/2,by0+22),TX[3],font=fb,fill=(15,10,4))
 bg.save(f'{lang}.jpg',quality=95)
