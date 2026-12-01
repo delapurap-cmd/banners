@@ -5,8 +5,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 T='/home/user/web-v4/tools/social/tipos/'
 DJ='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 lang=sys.argv[1] if len(sys.argv)>1 else 'es'
-TX={'es':('RETO DE LA SEMANA','Pasillo · Fulgencio García · 120 BPM','Partitura y tablatura gratis','DESCÁRGALA Y ÁBRELA EN LA APP'),
-    'en':('CHALLENGE OF THE WEEK','Colombian pasillo · Fulgencio García · 120 BPM','Free sheet music and tab','DOWNLOAD IT AND OPEN IT IN THE APP')}[lang]
+TX={'es':('RETO DE LA SEMANA','Pasillo · Fulgencio García','Partitura y tablatura gratis','DESCÁRGALA Y ÁBRELA EN LA APP'),
+    'en':('CHALLENGE OF THE WEEK','Colombian pasillo · Fulgencio García','Free sheet music and tab','DOWNLOAD IT AND OPEN IT IN THE APP')}[lang]
 W,H=1080,1490
 GOLD=(207,166,72); GL=(240,210,130); WH=(246,240,226); MU=(214,200,175)
 def f(n,s): return ImageFont.truetype(T+n,s)
@@ -27,7 +27,12 @@ for ch,x,y,s in [('♪',80,420,90),('♫',940,1180,100),('♪',990,330,60),('♫
     ld.text((x,y),ch,font=ImageFont.truetype(DJ,s),fill=(240,200,120,60))
 bg.paste(lay,(0,0),lay)
 def hoja(src,ancho,ang,rec):
-    p=Image.open(src).convert('RGB').crop(rec)
+    p=Image.open(src).convert('RGB')
+    if 'hoja-0' in src:  # el tempo en la partitura, como en una hoja de verdad
+        dd=ImageDraw.Draw(p)
+        dd.text((215,470),'♩',font=ImageFont.truetype(DJ,120),fill=(0,0,0))
+        dd.text((300,500),'= 120',font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf',78),fill=(0,0,0))
+    p=p.crop(rec)
     p=ImageChops.multiply(p,Image.new('RGB',p.size,(255,248,232)))
     p=p.resize((ancho,int(p.height*ancho/p.width)),Image.LANCZOS)
     m=Image.new('L',p.size,255)
